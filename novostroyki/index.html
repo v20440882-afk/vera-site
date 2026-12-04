@@ -154,8 +154,10 @@ h1 em{font-style:italic;color:var(--bronze)}
 /* Бегущая строка услуг */
 .ticker{overflow:hidden;border-block:1px solid var(--line);padding-block:16px;background:var(--bg)}
 .ticker-row{display:flex;gap:44px;width:max-content;animation:run 40s linear infinite}
-.ticker-row span{font:italic 500 1.35rem/1 var(--serif);white-space:nowrap;color:var(--muted)}
-.ticker-row span::after{content:"·";margin-left:44px;color:var(--bronze);font-style:normal}
+.ticker-row a{font:italic 500 1.35rem/1 var(--serif);white-space:nowrap;color:var(--muted);text-decoration:none;transition:color .2s}
+.ticker-row a::after{content:"·";margin-left:44px;color:var(--bronze);font-style:normal;display:inline-block}
+.ticker-row a:hover,.ticker-row a:focus-visible{color:var(--bronze);text-decoration:underline;text-underline-offset:4px}
+.ticker:hover .ticker-row,.ticker:focus-within .ticker-row{animation-play-state:paused}
 @keyframes run{to{transform:translateX(-50%)}}
 
 /* Сетки */
@@ -500,10 +502,10 @@ footer .linklike:hover{color:var(--bg)}
     </div>
   </section>
 
-  <div class="ticker" aria-hidden="true"><div class="ticker-row">
-    <span>Новостройки без комиссии</span><span>Покупка</span><span>Продажа</span><span>Ипотека</span><span>Материнский капитал</span><span>Жилищные сертификаты</span><span>Сделки с другими городами</span><span>Строительство домов</span><span>Аренда</span><span>Страхование</span>
-    <span>Новостройки без комиссии</span><span>Покупка</span><span>Продажа</span><span>Ипотека</span><span>Материнский капитал</span><span>Жилищные сертификаты</span><span>Сделки с другими городами</span><span>Строительство домов</span><span>Аренда</span><span>Страхование</span>
-  </div></div>
+  <nav class="ticker" aria-label="Чем я помогаю"><div class="ticker-row">
+    <a href="novostroyka-bez-komissii/">Новостройки без комиссии</a><a href="pokupka/">Покупка</a><a href="prodazha/">Продажа</a><a href="semeynaya-ipoteka/">Ипотека</a><a href="doli-detyam-matkapital/">Материнский капитал</a><a href="kontakty/">Жилищные сертификаты</a><a href="pereezd/">Сделки с другими городами</a><a href="stroitelstvo/">Строительство домов</a><a href="obekty/">Аренда</a><a href="strahovanie/">Страхование</a>
+    <a href="novostroyka-bez-komissii/" tabindex="-1" aria-hidden="true">Новостройки без комиссии</a><a href="pokupka/" tabindex="-1" aria-hidden="true">Покупка</a><a href="prodazha/" tabindex="-1" aria-hidden="true">Продажа</a><a href="semeynaya-ipoteka/" tabindex="-1" aria-hidden="true">Ипотека</a><a href="doli-detyam-matkapital/" tabindex="-1" aria-hidden="true">Материнский капитал</a><a href="kontakty/" tabindex="-1" aria-hidden="true">Жилищные сертификаты</a><a href="pereezd/" tabindex="-1" aria-hidden="true">Сделки с другими городами</a><a href="stroitelstvo/" tabindex="-1" aria-hidden="true">Строительство домов</a><a href="obekty/" tabindex="-1" aria-hidden="true">Аренда</a><a href="strahovanie/" tabindex="-1" aria-hidden="true">Страхование</a>
+  </div></nav>
 
   <section class="section">
     <div class="wrap">
@@ -1689,7 +1691,7 @@ footer .linklike:hover{color:var(--bg)}
     <p>3 года с последнего обращения или до отзыва согласия.</p>
     <h2>6. Права посетителя</h2>
     <p>Узнать, какие данные обрабатываются, попросить исправить или удалить их, отозвать согласие. Для этого достаточно написать на wera80@mail.ru или в Telegram @Wera80.</p>
-    <p class="note" style="margin-top:28px">Редакция от 25.11.2026.</p>
+    <p class="note" style="margin-top:28px">Редакция от 04.12.2026.</p>
   </div></section>
 </div>
 
