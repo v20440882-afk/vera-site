@@ -1686,12 +1686,12 @@ footer .linklike:hover{color:var(--bg)}
     <h2>3. Зачем</h2>
     <p>Чтобы ответить на заявку, проконсультировать и подобрать недвижимость. Данные не продаются и не передаются третьим лицам, кроме случаев, когда это нужно для сделки и посетитель с этим согласен.</p>
     <h2>4. Как это устроено на сайте</h2>
-    <p>Сайт сам не хранит и не отправляет заявки. Посетитель видит готовый текст и сам отправляет его по СМС, на почту или в мессенджер: MAX, ВКонтакте, WhatsApp, Telegram. Данные попадают в переписку с оператором тем способом, который посетитель выбрал.</p>
+    <p>Заявка на сайте заполняется в форме сервиса «Яндекс Формы» (ООО «Яндекс», данные хранятся в России). После отправки заявка приходит оператору на электронную почту. Посетитель сам выбирает, куда ему ответить: MAX, Telegram, WhatsApp, СМС или звонок. Можно не заполнять форму и написать напрямую в мессенджер или позвонить — тогда данные попадают в переписку тем способом, который посетитель выбрал.</p>
     <h2>5. Сколько хранятся</h2>
     <p>3 года с последнего обращения или до отзыва согласия.</p>
     <h2>6. Права посетителя</h2>
     <p>Узнать, какие данные обрабатываются, попросить исправить или удалить их, отозвать согласие. Для этого достаточно написать на wera80@mail.ru или в Telegram @Wera80.</p>
-    <p class="note" style="margin-top:28px">Редакция от 04.12.2026.</p>
+    <p class="note" style="margin-top:28px">Редакция от 05.12.2026.</p>
   </div></section>
 </div>
 
@@ -1706,47 +1706,14 @@ footer .linklike:hover{color:var(--bg)}
 </main>
 
 <!-- Заявка: одна форма. На странице «Контакты» стоит в странице, с любой кнопки открывается окном. -->
+<script src="https://forms.yandex.ru/_static/embed.js" async></script>
 <dialog class="lead-dlg" id="lead-dlg" aria-label="Заявка Вере"><div id="form-dlg"></div></dialog>
-<form class="form" id="lead" novalidate>
+<div class="form" id="lead">
   <div class="full" style="display:flex;justify-content:space-between;gap:12px;align-items:start"><div class="stack" style="gap:6px"><span class="eyebrow">Заявка</span><h3 style="font-size:1.8rem">Заявка Вере</h3></div><button class="x" type="button" id="lead-x" aria-label="Закрыть">✕</button></div>
-  <label class="f full">Тема
-    <select id="f-topic">
-      <option>Подбор новостройки</option><option>Консультация</option><option>Купить квартиру</option><option>Продать квартиру</option><option>Переезд в другой город</option><option>Ипотека и расчёт платежа</option><option>Подбор квартиры под бюджет</option><option>Семейная ипотека</option><option>Продать и купить одновременно</option><option>Гайд «Новостройка без ошибок» в PDF</option><option>Вопрос по объекту</option><option>Строительство дома</option><option>Страхование</option><option>Вопрос специалисту</option>
-    </select>
-  </label>
-  <label class="f">Имя<input type="text" id="f-name" autocomplete="given-name" placeholder="Например, Анна"></label>
-  <label class="f">Телефон, почта или ник<input type="text" id="f-contact" autocomplete="tel" placeholder="+7…, почта или @ник"></label>
-  <details class="full more"><summary>Добавить подробности <span class="opt">необязательно: район, бюджет, комнаты, сроки</span></summary>
-  <div class="more-grid">
-  <label class="f">Город или район <span class="opt">необязательно</span><input type="text" id="f-city" placeholder="Например, Центральный район"></label>
-  <label class="f">Бюджет <span class="opt">необязательно</span>
-    <select id="f-budget"><option value="">Пока не знаю</option><option>до 4 млн ₽</option><option>4–6 млн ₽</option><option>6–8 млн ₽</option><option>8–12 млн ₽</option><option>больше 12 млн ₽</option></select></label>
-  <label class="f">Комнат <span class="opt">необязательно</span>
-    <select id="f-rooms"><option value="">Пока не знаю</option><option>Студия</option><option>1</option><option>2</option><option>3</option><option>4 и больше</option></select></label>
-  <label class="f">Когда планируете <span class="opt">необязательно</span>
-    <select id="f-when"><option value="">Пока присматриваюсь</option><option>В ближайший месяц</option><option>В течение 3 месяцев</option><option>В течение полугода</option><option>Позже</option></select></label>
-  <label class="f full">Коротко о ситуации <span class="opt">необязательно</span><textarea id="f-note" placeholder="Например: семья из 4 человек, хотим трёшку, есть маткапитал"></textarea></label>
-  </div>
-  </details>
-  <label class="consent full"><input type="checkbox" id="f-consent"><span>Я согласен(на), чтобы Вера Устьянцева обработала мои имя и контакты, чтобы ответить на заявку. Подробнее — в <a class="link" href="politika/">политике обработки персональных данных</a>.</span></label>
-  <div class="err full" id="f-err" role="alert"></div>
-  <div class="full btns"><button class="btn primary" type="submit">Отправить заявку</button></div>
-  <div class="full result" id="f-result" hidden>
-    <b>Заявка готова. Осталось отправить её мне:</b>
-    <pre id="f-text"></pre>
-    <div class="ways">
-      <a class="btn" data-ch="max" href="https://max.ru/u/f9LHodD0cOJIJc7tKyv14wq6zXiGb1raQOA9D-B0fByNPHZdiLCGoKtqaGA" target="_blank" rel="noopener">MAX</a>
-      <a class="btn" data-ch="vk" href="https://vk.me/veraustyantseva" target="_blank" rel="noopener">ВКонтакте</a>
-      <a class="btn only-phone" data-ch="sms" href="sms:+79832126954">СМС</a>
-      <a class="btn" data-ch="mail" href="mailto:wera80@mail.ru">Почта</a>
-      <a class="btn" data-ch="wa" href="https://wa.me/79832126954" target="_blank" rel="noopener">WhatsApp</a>
-      <a class="btn" data-ch="tg" href="https://t.me/Wera80" target="_blank" rel="noopener">Telegram</a>
-      <button class="btn" type="button" id="f-copy">Скопировать текст</button>
-      <a class="btn" href="tel:+79832126954">Позвонить</a>
-    </div>
-    <p class="note" id="f-copied" role="status">В СМС, почте и WhatsApp текст подставится сам. Для MAX, ВКонтакте и Telegram он скопируется — вставьте его в чат. Сайт ничего не хранит и не отправляет сам.</p>
-  </div>
-</form>
+  <p class="full note" style="margin:0">Оставьте имя и телефон — заявка сразу придёт мне. Отвечу туда, где вам удобно: MAX, Telegram, WhatsApp, СМС или позвоню.</p>
+  <iframe class="full ya-form" id="ya-form" name="ya-form-6b139f16de8ec33e53e7121e" title="Заявка Вере" src="about:blank" style="width:100%;min-height:860px;border:0;border-radius:12px;background:#fff"></iframe>
+  <p class="full note" style="margin:0">Удобнее сразу написать? <button class="link" type="button" data-write style="background:none;border:0;padding:0;font:inherit;cursor:pointer">Выбрать мессенджер</button> или позвоните: <a class="link" href="tel:+79832126954">+7 983 212-69-54</a>.</p>
+</div>
 
 <dialog class="lb" id="lb" aria-label="Фото объекта">
   <div class="lb-in">
@@ -2010,31 +1977,24 @@ drawPosts();
 /* ===== Заявка: одна форма, в странице «Контакты» или в окне ===== */
 const form = $("#lead"), dlg = $("#lead-dlg");
 function placeForm(where){ (where==="dlg" ? $("#form-dlg") : $("#form-home")).appendChild(form); $("#lead-x").hidden = where!=="dlg"; }
+const YA_FORM="https://forms.yandex.ru/u/6b139f16de8ec33e53e7121e/";
+const YA_TOPIC={"Подбор новостройки":"Подбор новостройки","Новостройка без комиссии":"Подбор новостройки","Купить квартиру":"Купить квартиру","Подбор квартиры под бюджет":"Купить квартиру","Вопрос по объекту":"Купить квартиру","Продать квартиру":"Продать квартиру","Продать и купить одновременно":"Продать квартиру","Ипотека и расчёт платежа":"Ипотека и маткапитал","Семейная ипотека":"Ипотека и маткапитал","Отказ в ипотеке":"Ипотека и маткапитал","Доли детям с маткапиталом":"Ипотека и маткапитал","Гайд «Новостройка без ошибок» в PDF":"Чек-лист «Новостройка без ошибок»"};
+function setYaForm(topic, note){
+  const t=YA_TOPIC[topic]||"Другой вопрос";
+  let n=note||""; if(!YA_TOPIC[topic] && topic && topic!=="Консультация") n=(topic+(n?". "+n:""));
+  let u=YA_FORM+"?iframe=1&topic="+encodeURIComponent(t);
+  if(n) u+="&note="+encodeURIComponent(n);
+  const f=$("#ya-form"); if(f.dataset.src!==u){ f.dataset.src=u; f.src=u; }
+}
 function openLead(topic, note){
-  const sel=$("#f-topic"); if(topic && [...sel.options].some(o=>o.text===topic)) sel.value=topic;
-  if(note!==undefined) $("#f-note").value=note;
-  $("#f-result").hidden=true; $("#f-err").textContent="";
-  if(currentView==="kontakty"){ $("#f-name").focus(); return; }
+  setYaForm(topic, note);
+  if(currentView==="kontakty"){ $("#ya-form").scrollIntoView({behavior:"smooth",block:"start"}); return; }
   placeForm("dlg"); dlg.showModal ? dlg.showModal() : dlg.setAttribute("open","");
-  setTimeout(()=>$("#f-name").focus(),30);
 }
 function closeLead(){ dlg.close ? dlg.close() : dlg.removeAttribute("open"); }
 $("#lead-x").addEventListener("click", closeLead);
 dlg.addEventListener("click", e=>{ if(e.target===dlg) closeLead(); });
 document.addEventListener("click", e=>{ const b=e.target.closest("[data-lead]"); if(b){ e.preventDefault(); openLead(b.dataset.lead, b.dataset.note); } });
-form.addEventListener("submit", e=>{
-  e.preventDefault();
-  const v = id => $(id).value.trim(), err=$("#f-err"); err.textContent="";
-  if(!v("#f-name")){ err.textContent="Напишите, как к вам обращаться."; $("#f-name").focus(); return; }
-  if(!v("#f-contact")){ err.textContent="Оставьте телефон, почту или ник, чтобы я могла ответить."; $("#f-contact").focus(); return; }
-  if(!$("#f-consent").checked){ err.textContent="Отметьте согласие на обработку данных: без него я не смогу ответить на заявку."; return; }
-  const text=[`Здравствуйте, Вера! Заявка с сайта: ${v("#f-topic")}.`, `Имя: ${v("#f-name")}`, `Связь: ${v("#f-contact")}`,
-    v("#f-city")&&`Город / район: ${v("#f-city")}`, v("#f-budget")&&`Бюджет: ${v("#f-budget")}`, v("#f-rooms")&&`Комнат: ${v("#f-rooms")}`,
-    v("#f-when")&&`Срок: ${v("#f-when")}`, v("#f-note")&&`О ситуации: ${v("#f-note")}`].filter(Boolean).join("\n");
-  $("#f-text").textContent=text;
-  setWays($("#f-result"), text);
-  $("#f-result").hidden=false; $("#f-result").scrollIntoView({behavior:"smooth",block:"nearest"});
-});
 /* ===== Способы связи: окно «Написать» и готовая заявка ===== */
 const TEL="+79832126954";
 const wdlg=$("#write-dlg"); let writeText="";
@@ -2065,10 +2025,6 @@ document.addEventListener("click", e=>{
   const c=e.target.closest('[data-ch="vk"],[data-ch="tg"]');
   if(c){ copyText(text, ()=>note.textContent="Текст скопирован — вставьте его в чат.", ()=>note.textContent=inForm?"Не получилось скопировать само: нажмите «Скопировать текст» и вставьте его в чат.":"Напишите мне в чат пару слов — отвечу сама."); return; }
 });
-$("#f-copy").addEventListener("click", ()=>{
-  const fallback=()=>{ const r=document.createRange(); r.selectNodeContents($("#f-text")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); $("#f-copied").textContent="Текст выделен: скопируйте его и вставьте в чат."; };
-  copyText($("#f-text").textContent, ()=>$("#f-copied").textContent="Текст скопирован. Вставьте его в любой чат или письмо.", fallback);
-});
 
 /* ===== Страницы по адресу после #. Старые ссылки (#top, #uslugi, #kalkulyator, #kak, #keisy, #kontakt) тоже работают. ===== */
 const views=[...document.querySelectorAll("[data-view]")], metaDesc=document.querySelector('meta[name="description"]');
@@ -2087,6 +2043,7 @@ function route(){
   if(dlg.open) closeLead();
   if(wdlg.open) closeWrite();
   placeForm(currentView==="kontakty"?"home":"dlg");
+  if(currentView==="kontakty" && !$("#ya-form").dataset.src) setYaForm("Консультация");
   const el=anchor&&document.getElementById(anchor);
   if(el) setTimeout(()=>window.scrollTo({top:el.getBoundingClientRect().top+scrollY-70,behavior:"instant"}),30);
   else window.scrollTo(0,0);
